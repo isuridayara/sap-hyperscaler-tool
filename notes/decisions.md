@@ -61,7 +61,8 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
 - Defect found with the Arvato case and fixed: if a provider has no compute price (no certified machine large
   enough), its cost score is now NA (App.comparableTotal in js/app.js). Before, the score was calculated from a
   total without compute and gave a wrong ranking.
-- Vector 3: practitioner walkthrough with 8 questions; form in notes/practitioner_form.md.
+- Vector 3: practitioner walkthrough with 8 questions was planned. Decision (Dayara, 2026-12-10): dropped, no
+  sessions; named as a limitation and future work in notes/validation.md, section 3. practitioner_form.md removed.
 - Sensitivity: tab 4 shows switch-points for all seven weights and for the main cost drivers. Cost drivers
   include a discount given by ONE provider only, because the cost score compares providers with each other and an
   equal discount for all hardly changes the order. Ranges tested: discounts 0-60%, memory 256-4,096 GB,
@@ -97,3 +98,16 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
   The order stays Google Cloud > Azure > AWS. The traffic switch-point disappears (none up to 20,000 GB/month).
   The calculator checks (AWS, Azure, Google Cloud) were done at the 1,024 GiB step and stay valid as a check of
   the engine's arithmetic and prices; they were not repeated for 2,048 GiB.
+
+## Cleanup before the writing chats (2026-12-10)
+
+- data/normalisation.csv: the notes "Rule proposed 2026-11-26; needs Dayara's OK" were removed from C1.2, C2.1 and
+  C3.1. Dayara agreed these scoring rules on 2026-11-26.
+- Route A is now called "SAP-managed offering (RISE with SAP / SAP Cloud ERP Private package)" in index.html,
+  README.md and notes/scope_assumption.md. Reason: SAP describes SAP Cloud ERP Private as a commercial package,
+  not as a new name for RISE with SAP (notes/citations_needed.md, S1).
+- data/prices.csv GC-S1: the Hyperdisk Balanced baseline (3,000 IOPS and 140 MBps, only provisioned values above
+  it are charged) was confirmed on the Google Cloud disk pricing page.
+- data/prices.csv AZ-B1: the note now says openly that the Standard HDD LRS snapshot price is a simplified proxy for
+  Premium SSD v2 snapshots. Engine check (reference profile, base case): the Azure backup part is 0.27% of the
+  5-year total; the Instant Access rate would add 0.24%. No price, score or ranking changed; tests.html 80 of 80 PASS.

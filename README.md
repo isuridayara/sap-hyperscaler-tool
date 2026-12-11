@@ -3,7 +3,7 @@
 A static web page (GitHub Pages) that compares the customer-managed route for SAP S/4HANA on AWS,
 Microsoft Azure and Google Cloud. It shows a cost range (low / base / high), a criteria matrix,
 a weighted ranking and a sensitivity analysis. It is not a pricing calculator and not a full TCO model.
-The SAP-managed bundle (SAP Cloud ERP Private, earlier RISE with SAP) is not priced; see
+The SAP-managed offering (RISE with SAP / SAP Cloud ERP Private package) is not priced; see
 `notes/scope_assumption.md`.
 
 ## Files
@@ -24,8 +24,8 @@ The SAP-managed bundle (SAP Cloud ERP Private, earlier RISE with SAP) is not pri
 | `notes/decisions.md` | rules and decisions |
 | `notes/scope_assumption.md` | what the tool compares and what it leaves out |
 | `notes/reference_profile.md` | the reference company profile the results are based on |
-| `notes/calculator_check.md`, `notes/validation.md` | validation: calculator checks, cases, practitioner walkthrough, switch-points |
-| `notes/validation_cases.md`, `notes/practitioner_form.md` | case extraction sheet and practitioner answer form |
+| `notes/calculator_check.md`, `notes/validation.md` | validation: calculator checks, cases, switch-points |
+| `notes/validation_cases.md` | case extraction sheet |
 | `notes/mcda_results.md` | weights and rankings |
 | `notes/citations_needed.md`, `notes/dayara_todo.md` | open references and open tasks |
 

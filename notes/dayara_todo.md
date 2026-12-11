@@ -9,27 +9,10 @@ Claude re-opened every source page and checked all 27 lines; all hold, small wor
 "corrected 2026-11-26". You may spot-check any line. Note for the thesis: the VHV page calls speed and innovation
 the main driver and says capex/hardware "were not the most important factors".
 
-## 2. Practitioner sessions (notes/practitioner_form.md), 2-3 sessions of 30-40 minutes
+## 2. Practitioner sessions: DROPPED 2026-12-10
 
-Before the sessions:
-1. Upload all Chat 2 files to GitHub first, so the practitioners see the real data (no DEMO labels on the criteria tabs).
-2. Find 2-3 people: SAP Basis or cloud architects, SAP consultants or IT managers. One per hyperscaler is ideal.
-   [TODO: Dayara to check with the supervisor whether written consent is needed and which form RNU uses.]
-3. Make one copy of notes/practitioner_form.md per person: practitioner_P1.md, practitioner_P2.md, ...
-
-During each session:
-4. Follow the outline in notes/validation.md, section 3.1: consent, tasks T1-T5, questions Q1-Q8.
-5. Write answers word for word. Do not correct the practitioner. Mark your own notes with [note].
-
-After the sessions:
-6. Fill in part E of each form.
-7. Send the forms (or paste them) to Claude. Claude then fills table 3.2 in notes/validation.md and writes the
-   summary of agreements and objections.
-
-Done when: 2-3 filled forms exist and table 3.2 has one row per practitioner.
-
-Note: Q4 and T5 were updated on 2026-11-26 to the real-data results (discount switch-points about 12.4% Azure and
-21.9% AWS; no weight changes the recommendation).
+Dayara decided not to run practitioner sessions. notes/validation.md, section 3, names this as a limitation and
+future work. Nothing to do.
 
 ## 3. References (notes/citations_needed.md)
 

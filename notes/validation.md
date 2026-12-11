@@ -1,8 +1,8 @@
 # Validation of the prototype (Chat 6)
 
-Status: Chat 6, 2026-11-23 to 2026-11-26. All three vectors and the switch-point tables are filled in; open items are marked [TODO].
+Status: Chat 6, 2026-11-23 to 2026-11-26. Vectors 1 and 2 and the switch-point tables are filled in; Vector 3 was dropped on 2026-12-10 (section 3); open items are marked [TODO].
 Purpose: test the tool along three validation vectors: (1) correctness of the cost engine against a vendor
-calculator, (2) documented migration cases, (3) a practitioner walkthrough. Section 4 adds the sensitivity
+calculator, (2) documented migration cases, (3) a practitioner walkthrough (dropped 2026-12-10, see section 3). Section 4 adds the sensitivity
 sweep and its switch-points.
 Update Chat 2 (2026-11-26): all seven criteria now use real data (data/criteria.csv, data/normalisation.csv).
 The case results (section 2) and switch-points (section 4) were re-run with the real scores; the demo results of
@@ -138,7 +138,7 @@ Table 2.2: tool recommendation compared with the documented choice (source: page
 
 | Case | Source type | Tool recommends | Company chose | Match | Factor outside the model |
 |---|---|---|---|---|---|
-| A VHV Group (insurance, Germany) | Vendor-published (AWS partner story) | Google Cloud (AWS ranked 3rd) | AWS | No | Existing relationship: AWS was already the "preferred server-workload cloud provider"; migration funding (AWS Migration Acceleration Program) through the partner; urgency from a hardware shortage. The switch-point table shows that a discount of 21.9% given only by AWS would make AWS the recommendation, a size that program funding or a negotiated deal could plausibly reach [CITATION NEEDED: typical size of migration funding]. |
+| A VHV Group (insurance, Germany) | Vendor-published (AWS partner story) | Google Cloud (AWS ranked 3rd) | AWS | No | Existing relationship: AWS was already the "preferred server-workload cloud provider"; migration funding (AWS Migration Acceleration Program) through the partner; urgency from a hardware shortage. The switch-point table shows that a discount of 21.9% given only by AWS would make AWS the recommendation, whether funding or a negotiated deal of that size is realistic could not be checked from public sources (AWS does not publish MAP amounts). |
 | B Arvato (logistics, Bertelsmann) | Vendor-published (Microsoft) + partner-published (Arvato Systems) | No recommendation (NA): no machine in data/prices.csv is larger than 4 TiB, so compute is NA for all three providers | Microsoft Azure | Not testable | Model limit: the price data covers machines up to 4 TiB, the case uses VMs up to 6 TB. Outside the model as well: existing Microsoft ecosystem (Microsoft 365, Teams, Power BI), explicit choice of one platform "versus being multicloud", top-down decision. |
 | C Deutsche Börse (exchange operator, Frankfurt) | Vendor-published (customer-written post on Google's blog) + independent media (The Stack 2024, CIO.de 2025) | Compliance-sensitive: Google Cloud (AHP and TOPSIS). Cost-sensitive: Google Cloud | Google Cloud | Yes (both presets) | The model reproduces the choice, but for its own reasons (lowest cost, most EU regions together with Azure); the sources name other reasons as well: strategic partnership with Google Cloud announced in 2023 and Google as "preferred cloud platform" (independent sources), and security features the criteria do not measure (encryption at three levels with customer-held keys). With demo data (Chat 6) the compliance preset had recommended Azure. |
 
@@ -162,43 +162,16 @@ Table 2.2: tool recommendation compared with the documented choice (source: page
    Two of three testable runs recommend Google Cloud for every preset, because Google Cloud dominates the
    reference profile (notes/mcda_results.md, section 6).
 
-## 3. Vector 3: practitioner walkthrough
+## 3. Vector 3: practitioner walkthrough (dropped 2026-12-10)
 
-Plan: 2-3 SAP or cloud practitioners click through the page and answer eight questions. Their answers and
-objections are recorded verbatim on the form in notes/practitioner_form.md (one copy per person, coded P1-P3,
-no names). [TODO: Dayara to recruit the practitioners and run the sessions; results go into table 3.2.]
-[CITATION NEEDED: method reference for expert walkthrough / expert evaluation of a design artefact.]
+Planned in Chat 6: 2-3 SAP or cloud practitioners click through the page and answer eight questions.
+Decision (Dayara, 2026-12-10): this vector is dropped and no sessions are run. The validation therefore rests on
+Vector 1 (vendor calculators), Vector 2 (documented cases) and the sensitivity analysis in section 4.
 
-### 3.1 Session outline (about 30-40 minutes)
-
-1. Consent and background (role, years with SAP and cloud, hyperscalers used).
-2. Five short tasks on the live page: explain the scope box, enter a profile and calculate, read the cost tab,
-   switch weight presets, find a switch-point in tab 4. The observer notes whether each task is done without help.
-3. Eight questions (below), four of them with a 1-5 agreement rating.
-4. Free remarks.
-
-### 3.2 Questions
-
-| # | Question | What it validates | Rating (1-5) |
-|---|---|---|---|
-| Q1 | Are the cost parts (compute, storage, backup, network, support) the ones that drive the cost? What is missing that would change the order of the providers? | Cost model scope | no |
-| Q2 | Are the seven criteria the ones you would use to compare providers? Which would you remove or add? | Criteria set (C1.1-C4.1) | "The criteria cover what matters." |
-| Q3 | Do the two presets reflect how a cost-driven and a compliance-driven company would weigh the criteria? | AHP judgments | "The presets are realistic." |
-| Q4 | The recommendation changes at about 7-20% extra discount from one provider. How large are negotiated discounts, migration funding or existing commitments compared with that? | Switch-points vs. real commercial factors | no |
-| Q5 | When a customer you know chose a hyperscaler for SAP, which factors decided it? Which does the tool not show? | Factors outside the model (H2) | no |
-| Q6 | Is the output understandable without explanation? What was hardest to read? | Usability of the outputs | "I understood the results without help." |
-| Q7 | At which point in a real decision would the tool help, and who would use it? | Purpose (decision support, not a calculator) | "The tool would be useful for a first comparison." |
-| Q8 | What single change would make you trust the result more? | Improvements | no |
-
-### 3.3 Results
-
-Table 3.3: practitioner answers (source: completed forms, notes/practitioner_form.md).
-
-| Practitioner | Role | Q2 | Q3 | Q6 | Q7 | Main objection (verbatim) | Factor outside the model named |
-|---|---|---|---|---|---|---|---|
-| P1 | [TODO] | | | | | | |
-| P2 | [TODO] | | | | | | |
-| P3 | [TODO] | | | | | | |
+Consequence for the thesis (limitation and future work): the tool was not evaluated by practitioners. Its
+usability, the realism of the two weight presets, and the size of real negotiated discounts or migration funding
+compared with the switch-points (section 4.2) are not confirmed by experts. An expert walkthrough with SAP Basis or
+cloud architects is named as future work.
 
 ## 4. Sensitivity sweep and switch-points
 
@@ -280,5 +253,5 @@ differentiate the three providers [Table 7 in notes/mcda_results.md].
 |---|---|---|
 | 1 Calculator | Engine within 0.25% of the AWS (+0.23%), Azure (-0.13%) and Google Cloud (0.00%) calculators; compute matches to the cent | Done |
 | 2 Cases | 3 cases (AWS, Azure, Google Cloud), real data: 1 match (Deutsche Börse, both presets), 1 mismatch explained by relationship/funding (VHV), 1 not testable (6 TB above price data); one defect found and fixed | Done; sources checked 2026-11-26 |
-| 3 Practitioners | Session outline, 8 questions, answer form | Questions ready; sessions [TODO] |
+| 3 Practitioners | Dropped (decision Dayara, 2026-12-10); named as a limitation and future work | Dropped |
 | Switch-points | Tables 4.1 and 4.2 (real data); shown in tab 4 | Done |

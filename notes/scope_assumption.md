@@ -7,11 +7,12 @@ page in the section "What this tool compares" (index.html).
 
 A company that moves SAP S/4HANA to AWS, Microsoft Azure or Google Cloud can choose between two routes.
 
-- **Route A: SAP-managed bundle.** SAP offers S/4HANA as one subscription, today called SAP Cloud ERP
-  Private (earlier "RISE with SAP") [CITATION NEEDED: SAP source for the current name and the earlier name].
-  SAP selects and runs the infrastructure on a hyperscaler and bundles it with the software subscription,
-  technical operations and support into one contract [CITATION NEEDED: SAP description of what the bundle
-  contains].
+- **Route A: SAP-managed offering (RISE with SAP / SAP Cloud ERP Private package).** SAP offers S/4HANA
+  as one SAP-managed subscription (RISE with SAP). SAP describes SAP Cloud ERP Private as a commercial
+  package, not as a new name for RISE with SAP (SAP News, 22 April 2025, "Introducing SAP Cloud ERP Private
+  Package to Accelerate Transformation"; see notes/citations_needed.md, S1). SAP selects and runs the
+  infrastructure on a hyperscaler and bundles it with the software subscription, technical operations and
+  support into one contract [CITATION NEEDED: SAP description of what the bundle contains].
 - **Route B: customer-managed.** The company (or a partner it hires) rents the infrastructure directly from
   the hyperscaler, installs and runs S/4HANA itself, and uses its own SAP licence.
 
@@ -19,8 +20,8 @@ A company that moves SAP S/4HANA to AWS, Microsoft Azure or Google Cloud can cho
 
 Route A is excluded from the cost comparison for one reason: **it has no public price.**
 
-1. SAP publishes no price list for SAP Cloud ERP Private. The price is agreed in a contract that is
-   negotiated for each customer [CITATION NEEDED: SAP page or analyst source showing that pricing is on
+1. SAP publishes no price list for RISE with SAP or the SAP Cloud ERP Private package. The price is
+   agreed in a contract that is negotiated for each customer [CITATION NEEDED: SAP page or analyst source showing that pricing is on
    request].
 2. The bundle price covers software, infrastructure, operations and support together. Even with a quote,
    the infrastructure part could not be separated and compared with the hyperscaler prices in Route B.
@@ -74,8 +75,8 @@ every provider, they shift the totals but are treated the same way.
 
 ## Short version for the page
 
-> **What this tool compares.** Route A, the SAP-managed bundle (SAP Cloud ERP Private, earlier RISE with
-> SAP), is **excluded**: SAP publishes no price list, and each contract is negotiated, so no number could be
+> **What this tool compares.** Route A, the SAP-managed offering (RISE with SAP / SAP Cloud ERP Private
+> package), is **excluded**: SAP publishes no price list, and each contract is negotiated, so no number could be
 > traced to a source. Route B, **customer-managed** S/4HANA on AWS, Microsoft Azure or Google Cloud, is what
 > the tool compares, using dated public list prices for one region (EU Frankfurt). Not included for any
 > provider: SAP and operating-system licences, migration services, and staff costs.
