@@ -171,7 +171,8 @@ Vector 1 (vendor calculators), Vector 2 (documented cases) and the sensitivity a
 Consequence for the thesis (limitation and future work): the tool was not evaluated by practitioners. Its
 usability, the realism of the two weight presets, and the size of real negotiated discounts or migration funding
 compared with the switch-points (section 4.2) are not confirmed by experts. An expert walkthrough with SAP Basis or
-cloud architects is named as future work.
+cloud architects is named as future work; the protocol for it (eight questions, five tasks) is kept in
+notes/practitioner_form.md (thesis Appendix F) but was not used.
 
 ## 4. Sensitivity sweep and switch-points
 

@@ -26,6 +26,7 @@ The SAP-managed offering (RISE with SAP / SAP Cloud ERP Private package) is not 
 | `notes/reference_profile.md` | the reference company profile the results are based on |
 | `notes/calculator_check.md`, `notes/validation.md` | validation: calculator checks, cases, switch-points |
 | `notes/validation_cases.md` | case extraction sheet |
+| `notes/practitioner_form.md` | practitioner walkthrough protocol for future work (not run in this thesis; Appendix F) |
 | `notes/mcda_results.md` | weights and rankings |
 | `notes/citations_needed.md`, `notes/dayara_todo.md` | open references and open tasks |
 

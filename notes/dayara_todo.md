@@ -12,7 +12,8 @@ the main driver and says capex/hardware "were not the most important factors".
 ## 2. Practitioner sessions: DROPPED 2026-12-10
 
 Dayara decided not to run practitioner sessions. notes/validation.md, section 3, names this as a limitation and
-future work. Nothing to do.
+future work. notes/practitioner_form.md stays in the repository as the protocol for that future work
+(thesis Appendix F). Do not delete it. Nothing else to do.
 
 ## 3. References (notes/citations_needed.md)
 

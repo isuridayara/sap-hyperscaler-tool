@@ -62,7 +62,8 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
   enough), its cost score is now NA (App.comparableTotal in js/app.js). Before, the score was calculated from a
   total without compute and gave a wrong ranking.
 - Vector 3: practitioner walkthrough with 8 questions was planned. Decision (Dayara, 2026-12-10): dropped, no
-  sessions; named as a limitation and future work in notes/validation.md, section 3. practitioner_form.md removed.
+  sessions; named as a limitation and future work in notes/validation.md, section 3. practitioner_form.md is kept as
+  the protocol for that future work (thesis Appendix F; decision Dayara, 2026-12-10); it was not used.
 - Sensitivity: tab 4 shows switch-points for all seven weights and for the main cost drivers. Cost drivers
   include a discount given by ONE provider only, because the cost score compares providers with each other and an
   equal discount for all hardly changes the order. Ranges tested: discounts 0-60%, memory 256-4,096 GB,
@@ -108,6 +109,8 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
   not as a new name for RISE with SAP (notes/citations_needed.md, S1).
 - data/prices.csv GC-S1: the Hyperdisk Balanced baseline (3,000 IOPS and 140 MBps, only provisioned values above
   it are charged) was confirmed on the Google Cloud disk pricing page.
-- data/prices.csv AZ-B1: the note now says openly that the Standard HDD LRS snapshot price is a simplified proxy for
-  Premium SSD v2 snapshots. Engine check (reference profile, base case): the Azure backup part is 0.27% of the
-  5-year total; the Instant Access rate would add 0.24%. No price, score or ranking changed; tests.html 80 of 80 PASS.
+- data/prices.csv AZ-B1: the Standard HDD LRS snapshot price is the correct rate, not a proxy. Microsoft Learn
+  ("Create an incremental snapshot for managed disks", read 2026-12-11) says incremental snapshots are stored on
+  Standard HDD storage whatever the source disk type, including Premium SSD v2. Optional instant access snapshots
+  are priced separately and not modelled. Engine check (reference profile, base case): the Azure backup part is
+  0.27% of the 5-year total; the instant access rate would add 0.24%. No price, score or ranking changed; tests.html 80 of 80 PASS.
