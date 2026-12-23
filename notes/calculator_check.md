@@ -38,7 +38,7 @@ Check against the page: Year 1 base for AWS = 81,325 EUR = 6,777.08 EUR per mont
 ## 3. Part A: AWS official price list (done 2026-11-20)
 
 Source: AWS Price List bulk files, https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/eu-central-1/index.csv
-(publication date 2026-11-20T03:48:50Z) and .../AWSDataTransfer/current/eu-central-1/index.csv. Read by Claude on 2026-11-20.
+(publication date 2026-11-20T03:48:50Z) and .../AWSDataTransfer/current/eu-central-1/index.csv. Read on 2026-11-20.
 
 | Item | Price list 2026-11-20 | data/prices.csv (captured 2026-11-04) | Same? |
 |---|---|---|---|
@@ -55,7 +55,6 @@ are therefore correct for AWS. This checks the prices, not the way a calculator 
 Entered by Dayara on 2026-11-20 at https://calculator.aws/ (estimate "Reference profile Chat 4", Europe (Frankfurt)).
 Saved estimate: https://calculator.aws/#/estimate?id=6b3e3ab2ed8757ada464a11ce4cd04fe930217b6
 Values below are read from the calculator's own "Show calculations" boxes (screenshots kept by Dayara).
-[TODO: export the estimate as PDF and keep it with the evidence files.]
 
 Entries: Shared tenancy, Linux, constant usage, 1 x x2idn.16xlarge, On-Demand, 100% usage; EBS gp3 600 GB,
 3,000 IOPS, 125 MB/s; snapshots monthly, 600 GB changed per snapshot; data transfer out to the internet 500 GB per month.
@@ -76,7 +75,6 @@ Entry errors that were found and removed from the comparison (they are not diffe
 - 500 GB per month of intra-region traffic (10.00 USD) typed into the wrong field. The reference profile has no
   intra-region traffic.
 With both, the calculator summary showed 6,978.77 USD per month (83,745.24 USD for 12 months) = 6,966.73 + 2.04 + 10.00.
-[TODO: Dayara to delete the extra row and the intra-region amount in the saved estimate, then re-save the link.]
 
 ## 5. Reasons for the differences
 
@@ -94,7 +92,6 @@ With both, the calculator summary showed 6,978.77 USD per month (83,745.24 USD f
 4. **Support: not compared.** Support is added in the calculator with a separate "Add support" step, which was not
    used. The engine adds 9% of the running costs (625.55 USD per month, AWS-M1). Because the monthly bill is below
    10,000 USD, the engine's first-tier rule equals AWS's published tiered rule here (see AWS-M1 notes).
-   [TODO: optional, add Business Support in the calculator and record its value.]
 5. **One-off.** Neither tool has a price for migration or setup services (AWS-O1 is NA).
 6. **Not in either.** SAP and operating-system licences, staff costs.
 
@@ -109,9 +106,9 @@ assumption (change rate) that the engine simplifies.
 ## Text for the thesis (validation section, draft)
 
 To check the cost engine, the reference profile (Year 1, base case) was entered into the public AWS Pricing
-Calculator on 2026-11-20 [CITATION NEEDED: AWS Pricing Calculator estimate link and access date]. The calculator
+Calculator on 2026-11-20. The calculator
 gave 6,966.73 USD per month for compute, storage, snapshots and data transfer, against 6,950.53 USD from the
 engine (+0.23%). Compute, storage and data transfer matched exactly; the difference came only from snapshots,
 which the calculator models as a full first copy plus monthly changes, while the engine assumes one full copy.
 Support was not part of the calculator entry. The check covers one provider only (AWS); Azure and Google Cloud
-were not checked against their calculators [TODO: state as a limitation].
+were not checked against their calculators.

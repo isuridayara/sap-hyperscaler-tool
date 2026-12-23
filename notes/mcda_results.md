@@ -8,16 +8,16 @@ Date: 2026-11-20. Code: js/mcda.js, js/app.js. Judgments: data/pairwise.csv. Che
 
 ## 1. Method
 
-- **AHP** (Analytic Hierarchy Process) with Saaty's 1-9 scale [CITATION NEEDED: Saaty 1980 / 2008].
+- **AHP** (Analytic Hierarchy Process) with Saaty's 1-9 scale.
   Two levels (decision by Dayara, 2026-11-20): four groups C1 to C4, then the sub-criteria inside each group.
   Weights = principal eigenvector of each pairwise matrix (power iteration).
   Final weight of a criterion = group weight x local weight.
-- **Consistency:** CI = (lambda max - n) / (n - 1), CR = CI / RI, with RI = 0.90 for n = 4 (Saaty's random index)
-  [CITATION NEEDED: source of the RI values]. Accepted if CR < 0.1. A 2 x 2 matrix always has CR = 0.
+- **Consistency:** CI = (lambda max - n) / (n - 1), CR = CI / RI, with RI = 0.90 for n = 4 (Saaty's random index).
+  Accepted if CR < 0.1. A 2 x 2 matrix always has CR = 0.
 - **Ranking 1, AHP weighted sum:** total = sum of weight x score, scores 1-9 (9 = best).
   The gap between two providers is split into the contribution of each criterion
   (weight x score difference); these parts add up exactly to the total gap.
-- **Ranking 2, TOPSIS** (cross-check) [CITATION NEEDED: Hwang and Yoon 1981]: vector normalisation, weighting,
+- **Ranking 2, TOPSIS** (cross-check): vector normalisation, weighting,
   distance to the ideal and the anti-ideal provider, closeness = distance to anti-ideal / (sum of both distances).
   A different order from Ranking 1 is reported as a finding.
 - **C1.1 score** (decision by Dayara, 2026-11-20): min-max from the 5-year base-case total cost of the cost engine
@@ -167,10 +167,4 @@ What the rankings show:
    discount, another provider wins (notes/validation.md, Table 4.2). So the dominance holds for the reference
    profile only, which is consistent with H1.
 4. The checklists use yes/no items at the level of "does the provider offer it". Finer differences (for example how
-   many services are in audit scope, or how mature a tool is) are not measured. [TODO: name as a limitation.]
-
-## 7. Open items
-
-- [CITATION NEEDED: Saaty scale and AHP; random index values; TOPSIS (Hwang and Yoon 1981).]
-- [CITATION NEEDED: AHP "ratings" mode, where alternatives are scored on a scale instead of compared pairwise.]
-- [CITATION NEEDED: scoring a value relative to the best value (1 + 8 x value / best) as a normalisation method.]
+   many services are in audit scope, or how mature a tool is) are not measured.

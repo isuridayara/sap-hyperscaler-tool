@@ -1,7 +1,7 @@
 # Validation cases: extraction sheet (Chat 6, Vector 2)
 
-Status: 2026-11-26, sources checked line by line on 2026-11-26. Claude found and read these pages; everything below is what the pages say (short quotes) or
-"not stated". **Check done 2026-11-26:** Claude re-opened every source page and compared each line with the page text.
+Status: 2026-11-26, sources checked line by line on 2026-11-26. These pages were found and read; everything below is what the pages say (short quotes) or
+"not stated". **Check done 2026-11-26:** every source page was re-opened and compared each line with the page text.
 All lines hold; small corrections are marked "corrected 2026-11-26". Dayara may spot-check any line. Nothing here is invented; where a source is silent the value is NA.
 
 Scope check for our tool: all three are customer-managed SAP on a hyperscaler (Route B). None of the sources

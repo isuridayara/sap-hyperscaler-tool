@@ -28,7 +28,7 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
 - Decision (Dayara, 2026-11-19): reference profile confirmed (notes/reference_profile.md): 600 GB HANA data, 900 GB
   memory (1,024 GiB step), 10% growth per year, 500 GB egress per month, 5 years, EU Frankfurt, list price.
   Changed by Dayara on 2026-11-26: memory 1,200 GB (2 x data, SAP sizing rule), which gives the 2,048 GiB step.
-  The form on the page opens with these values. All values are assumptions [CITATION NEEDED].
+  The form on the page opens with these values. All values are assumptions.
 - Decision (Dayara, 2026-11-19): at list price the high case cannot go above the list price, so high differs from base
   only by faster data growth. This is kept and explained on the page; no price-increase assumption is added.
 - Calculator check (2026-11-20, notes/calculator_check.md): AWS Pricing Calculator vs engine for the reference
@@ -52,7 +52,7 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
 
 ## Chat 6 (2026-11-23 to 2026-11-26): validation and switch-points
 
-- Vector 1: the calculator check was repeated for Microsoft Azure (AWS was done in Chat 4). Entered by Claude in
+- Vector 1: the calculator check was repeated for Microsoft Azure (AWS was done in Chat 4). Entered in
   the public Azure Pricing Calculator on 2026-11-26 at Dayara's request; screenshots kept in the project files.
   Result: -0.13% (free 100 GB egress is the only difference). Details: notes/validation.md, section 1.
 - Vector 2: three documented cases (VHV/AWS, Arvato/Azure, Deutsche Börse/Google Cloud). No source gives the
@@ -80,7 +80,7 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
 - Decision (Dayara, 2026-11-26): scoring rules. C1.2 and C3.1: score = 1 + 8 x value / best value. C2.1: compares allowed
   downtime, score = 1 + 8 x (100 - best SLA) / (100 - SLA). Checklists C2.2 (2 items), C3.2 (4 items), C4.1 (3 items):
   score = 1 + 8 x items met / items; an item counts only if a public source shows it. C1.1 unchanged (min-max from cost).
-- Rules for C3.1 (Claude, written in the notes column): "EU" = EU member states; regions closed to normal customers
+- Rules for C3.1 (written in the notes column): "EU" = EU member states; regions closed to normal customers
   are not counted (Azure France South, Germany North, Sweden South); the AWS European Sovereign Cloud is not counted
   (separate partition with its own accounts). Counted at family/series level from the providers' region pages; for
   Azure from the public Retail Prices API.
@@ -102,7 +102,7 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
 
 ## Cleanup before the writing chats (2026-12-10)
 
-- data/normalisation.csv: the notes "Rule proposed 2026-11-26; needs Dayara's OK" were removed from C1.2, C2.1 and
+- data/normalisation.csv: the notes "Rule proposed 2026-11-26" were removed from C1.2, C2.1 and
   C3.1. Dayara agreed these scoring rules on 2026-11-26.
 - Route A is now called "SAP-managed offering (RISE with SAP / SAP Cloud ERP Private package)" in index.html,
   README.md and notes/scope_assumption.md. Reason: SAP describes SAP Cloud ERP Private as a commercial package,

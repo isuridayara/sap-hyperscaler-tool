@@ -5,7 +5,7 @@ cost,groups,C1,C4,5,"All three providers offer SAP tooling; this buyer treats it
 cost,groups,C2,C3,2,"Availability slightly more important than compliance for this buyer",Dayara,2026-11-20
 cost,groups,C2,C4,2,"Availability slightly more important than SAP tooling for this buyer",Dayara,2026-11-20
 cost,groups,C3,C4,1,"Compliance and SAP tooling equally (un)important for this buyer",Dayara,2026-11-20
-cost,C1,C1.1,C1.2,5,"Reference profile needs 1 TiB, far below every provider's maximum, so price matters much more than scale-up range",Dayara,2026-11-20
+cost,C1,C1.1,C1.2,5,"Reference profile requires 1,200 GB RAM (mapped to the 2,048 GiB / 2 TiB certified step), far below every provider's maximum, so price matters much more than scale-up range",Dayara,2026-11-20
 cost,C2,C2.1,C2.2,1,"SLA and backup/DR equally important",Dayara,2026-11-20
 cost,C3,C3.1,C3.2,1,"EU regions and attestations equally important",Dayara,2026-11-20
 compliance,groups,C1,C2,1/2,"Availability and DR matter more than cost for a regulated buyer",Dayara,2026-11-20

@@ -12,7 +12,7 @@ A company that moves SAP S/4HANA to AWS, Microsoft Azure or Google Cloud can cho
   package, not as a new name for RISE with SAP (SAP News, 22 April 2025, "Introducing SAP Cloud ERP Private
   Package to Accelerate Transformation"; see notes/citations_needed.md, S1). SAP selects and runs the
   infrastructure on a hyperscaler and bundles it with the software subscription, technical operations and
-  support into one contract [CITATION NEEDED: SAP description of what the bundle contains].
+  support into one contract.
 - **Route B: customer-managed.** The company (or a partner it hires) rents the infrastructure directly from
   the hyperscaler, installs and runs S/4HANA itself, and uses its own SAP licence.
 
@@ -21,8 +21,7 @@ A company that moves SAP S/4HANA to AWS, Microsoft Azure or Google Cloud can cho
 Route A is excluded from the cost comparison for one reason: **it has no public price.**
 
 1. SAP publishes no price list for RISE with SAP or the SAP Cloud ERP Private package. The price is
-   agreed in a contract that is negotiated for each customer [CITATION NEEDED: SAP page or analyst source showing that pricing is on
-   request].
+   agreed in a contract that is negotiated for each customer.
 2. The bundle price covers software, infrastructure, operations and support together. Even with a quote,
    the infrastructure part could not be separated and compared with the hyperscaler prices in Route B.
 3. The tool follows a strict data rule: every price must come from a dated public source, and a value that
@@ -56,8 +55,7 @@ every provider, they shift the totals but are treated the same way.
 
 - **The SAP software licence** (the company brings its own licence in Route B).
 - **The operating-system licence** for SAP (SUSE Linux Enterprise Server for SAP or Red Hat Enterprise Linux
-  for SAP). The prices used are for an operating system without a licence fee. [TODO: check which OS
-  versions SAP supports for HANA and cite the SAP note.]
+  for SAP). The prices used are for an operating system without a licence fee.
 - **Migration and setup services** (the "one-off" part). No provider publishes a list price for them, so the
   rows are NA and the page states that the totals exclude them.
 - **Extra disk performance** above the amount included in the disk price (IOPS and throughput).

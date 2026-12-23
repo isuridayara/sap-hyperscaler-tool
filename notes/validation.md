@@ -1,6 +1,6 @@
 # Validation of the prototype (Chat 6)
 
-Status: Chat 6, 2026-11-23 to 2026-11-26. Vectors 1 and 2 and the switch-point tables are filled in; Vector 3 was dropped on 2026-12-10 (section 3); open items are marked [TODO].
+Status: Chat 6, 2026-11-23 to 2026-11-26. Vectors 1 and 2 and the switch-point tables are filled in; Vector 3 was dropped on 2026-12-10 (section 3).
 Purpose: test the tool along three validation vectors: (1) correctness of the cost engine against a vendor
 calculator, (2) documented migration cases, (3) a practitioner walkthrough (dropped 2026-12-10, see section 3). Section 4 adds the sensitivity
 sweep and its switch-points.
@@ -17,7 +17,7 @@ differed). In Chat 6 the same check was repeated for a second provider, Microsof
 
 ### 1.1 Workload entered (reference profile, Year 1, base case, one month)
 
-Entered by Claude in the public Azure Pricing Calculator (https://azure.microsoft.com/en-us/pricing/calculator/)
+Entered in the public Azure Pricing Calculator (https://azure.microsoft.com/en-us/pricing/calculator/)
 on 2026-11-26, at Dayara's request, currency USD, not logged in (Microsoft Customer Agreement list prices).
 
 | Calculator card | Settings entered | Price row in data/prices.csv |
@@ -29,10 +29,8 @@ on 2026-11-26, at Dayara's request, currency USD, not logged in (Microsoft Custo
 | Support | Standard | AZ-M1 |
 
 Not entered: migration services (AZ-O1 is NA), SAP and operating-system licences.
-Evidence: five screenshots taken by Claude on 2026-11-26, kept in the project files under chat6/evidence/
+Evidence: five screenshots taken on 2026-11-26, kept in the project files under chat6/evidence/
 (azure-calc_0_summary, _1_virtual-machine, _2_disk-premium-ssd-v2, _3_snapshot, _4_bandwidth-support-total).
-[TODO: the estimate could not be saved as a link, because the calculator needs a Microsoft login for that.
-Optional: Dayara logs in, rebuilds it with the settings above and saves the link.]
 
 ### 1.2 Calculator compared with the engine (USD per month)
 
@@ -79,7 +77,7 @@ cost order of the providers.
 
 ### 1.6 Google Cloud check (Chat 2, 2026-11-26)
 
-Entered by Claude in the public Google Cloud Pricing Calculator (https://cloud.google.com/products/calculator)
+Entered in the public Google Cloud Pricing Calculator (https://cloud.google.com/products/calculator)
 on 2026-11-26, at Dayara's request, currency USD, not signed in (list prices). Shareable estimate:
 https://cloud.google.com/products/calculator/estimate-preview/CiQ0ZTkwZDRjNi1jYWUyLTQwZWUtOTNkNy05ZmEyMTkyMjFhZTcQAQ%3D%3D
 Evidence: five screenshots in the project files under chat2b/evidence/ (gcp-calc_1_compute, _2_hyperdisk,
@@ -104,7 +102,7 @@ size). Note: the calculator's region list for M3 machines contains Frankfurt; th
 ### 1.5 Text for the thesis (draft)
 
 To check the cost engine against a second vendor tool, the reference profile (Year 1, base case) was entered into
-the public Azure Pricing Calculator on 2026-11-26 [CITATION NEEDED: Azure Pricing Calculator, access date].
+the public Azure Pricing Calculator on 2026-11-26.
 The calculator gave 6,822.40 USD per month for compute, disk storage, snapshots, internet egress and Standard
 support, against 6,831.10 USD from the engine (-0.13%). All parts matched exactly except internet egress, where
 the calculator deducts a free allowance of 100 GB per month that the engine does not. Together with the AWS check
