@@ -48,7 +48,7 @@
 
     // ---------- AHP ----------
     var G = "AHP";
-    // The 3x3 example from Chat 5 (Cost, Compliance, Tooling).
+    // The 3x3 example (Cost, Compliance, Tooling).
     var hand = Mcda.ahpWeights([[1, 3, 5], [1 / 3, 1, 2], [1 / 5, 1 / 2, 1]]);
     check(G, "Hand example: weight Cost = 0.648", round(hand.weights[0], 3), 0.648);
     check(G, "Hand example: weight Compliance = 0.230", round(hand.weights[1], 3), 0.230);
@@ -57,7 +57,7 @@
     check(G, "Hand example: CR = 0.003 (consistent)", round(hand.cr, 3), 0.003);
     check(G, "Hand example: weights add up to 1", sum(hand.weights), 1, 1e-9);
 
-    // The contradictory example from Chat 5: Cost vs Tooling = 1/5 instead of 5.
+    // The contradictory example: Cost vs Tooling = 1/5 instead of 5.
     var bad = Mcda.ahpWeights([[1, 3, 1 / 5], [1 / 3, 1, 2], [5, 1 / 2, 1]]);
     check(G, "Contradictory example: CR = 1.23", round(bad.cr, 2), 1.23);
     check(G, "Contradictory example is flagged as NOT consistent", bad.consistent, false);
@@ -129,7 +129,7 @@
     var diff = Mcda.compareRankings([{ provider: "A" }, { provider: "B" }], [{ provider: "B" }, { provider: "A" }]);
     check(G, "A different order is detected (places 1 and 2)", [diff.sameOrder, diff.differentPlaces], [false, [1, 2]]);
 
-    // ---------- sensitivity and switch-points (Chat 6) ----------
+    // ---------- sensitivity and switch-points ----------
     G = "Sensitivity";
     // Re-weighting: the new weight is set, the others keep their proportions and everything adds up to 1.
     var rw = Sens.reweight({ a: 0.5, b: 0.3, c: 0.2 }, "a", 0.8);
@@ -160,7 +160,7 @@
     check(G, "Stepwise driver: switch-point reported as between 10 and 15", disc[0].between, [10, 15]);
     check(G, "range(0, 60, 5) gives 13 values from 0 to 60", [Sens.range(0, 60, 5).length, Sens.range(0, 60, 5)[12]], [13, 60]);
 
-    // Ties (Chat 2b): A and B score the same on x. With 100% weight on x they tie; that is not a switch-point.
+    // Ties: A and B score the same on x. With 100% weight on x they tie; that is not a switch-point.
     var tieS = { A: { x: 9, y: 9 }, B: { x: 9, y: 5 } };
     check(G, "Equal totals at the top are reported as a tie",
           Sens.leader(Mcda.weightedSum(tieS, { x: 1, y: 0 })), Sens.TIE);
@@ -168,7 +168,7 @@
           Sens.switchPoints(tieS, w2, "x", Sens.sweep(tieS, w2, "x", 20)).length, 0);
 
     // ---------- Dayara's two presets from data/pairwise.csv ----------
-    // Expected weights were also calculated outside the page (Python, numpy eigenvector) in Chat 5.
+    // Expected weights were also calculated outside the page (Python, numpy eigenvector).
     var IDS = ["C1.1", "C1.2", "C2.1", "C2.2", "C3.1", "C3.2", "C4.1"];
     var EXPECTED = {
       cost:       { cr: 0.002, weights: [0.477, 0.095, 0.105, 0.105, 0.055, 0.055, 0.109] },
@@ -192,7 +192,7 @@
       });
     }
 
-    // ---------- the real criteria files (Chat 2b) ----------
+    // ---------- the real criteria files ----------
     // Recalculate every score in data/criteria.csv from its raw value with the rules in data/normalisation.csv.
     function criteriaChecks(norm, crit) {
       var G3 = "Real criteria files";

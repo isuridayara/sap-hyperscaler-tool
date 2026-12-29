@@ -1,10 +1,10 @@
-# MCDA results: AHP weights and rankings (Chat 5)
+# MCDA results: AHP weights and rankings
 
 Date: 2026-11-20. Code: js/mcda.js, js/app.js. Judgments: data/pairwise.csv. Checks: tests.html (47 of 47 PASS).
 
-> **Status (Chat 2, 2026-11-26): real data.** All seven criteria now use real evidence: C1.1 from data/prices.csv,
+> **Status (2026-11-26): real data.** All seven criteria now use real evidence: C1.1 from data/prices.csv,
 > C1.2 to C4.1 from data/criteria.csv (source link, date and quote per value) with the scoring rules in
-> data/normalisation.csv. The rankings in section 6 replace the demo rankings of Chat 5.
+> data/normalisation.csv. The rankings in section 6 replace the earlier demo rankings.
 
 ## 1. Method
 
@@ -21,7 +21,7 @@ Date: 2026-11-20. Code: js/mcda.js, js/app.js. Judgments: data/pairwise.csv. Che
   distance to the ideal and the anti-ideal provider, closeness = distance to anti-ideal / (sum of both distances).
   A different order from Ranking 1 is reported as a finding.
 - **C1.1 score** (decision by Dayara, 2026-11-20): min-max from the 5-year base-case total cost of the cost engine
-  (cheapest = 9, most expensive = 1), not EUR per GB RAM-hour as first planned in Chat 2.
+  (cheapest = 9, most expensive = 1), not EUR per GB RAM-hour as first planned.
   Reason: compute is about 98% of the bill before support (AWS calculator check, notes/calculator_check.md), so both give the same order, and the Cost tab and the ranking then agree.
 - The two presets describe hypothetical buyer types, not a real company.
 
@@ -106,7 +106,7 @@ Inputs: reference profile (notes/reference_profile.md): 1,200 GB memory (2 x dat
 5 years, EU Frankfurt, list price. C1.1 scores from the 5-year base-case totals
 (Google Cloud 634,505 EUR = 9.0; Microsoft Azure 721,139 EUR = 4.97; AWS 806,535 EUR = 1.0).
 C1.2 to C4.1: data/criteria.csv, scored with the rules in data/normalisation.csv (decision Dayara, 2026-11-26).
-Run on 2026-11-26 (local copy of the Chat 2 page; tests.html 80 of 80 PASS).
+Run on 2026-11-26 (local copy of the page; tests.html 80 of 80 PASS).
 
 Table 7. Criteria scores (source: data/criteria.csv, data/prices.csv)
 
@@ -149,7 +149,7 @@ Table 10. Compliance-sensitive preset: both rankings (source: tab 3 of the page,
 | Microsoft Azure | 8.66 | 2 | 0.651 | 2 |
 | AWS | 7.67 | 3 | 0.013 | 3 |
 
-Same order in both methods. The AHP/TOPSIS disagreement seen on demo data in Chat 5 does not appear with real data.
+Same order in both methods. The AHP/TOPSIS disagreement seen earlier on demo data does not appear with real data.
 
 Table 11. Compliance-sensitive preset: contribution of each criterion to the gap (AHP weighted sum)
 

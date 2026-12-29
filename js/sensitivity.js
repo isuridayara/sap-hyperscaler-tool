@@ -1,14 +1,14 @@
 // sensitivity.js - how robust is the recommendation?
 // Part 1 (weights): we change the weight of one criterion from 0% to 100% and recalculate the
 //   weighted result each time (a "sweep"). A switch-point is a weight where the winner changes.
-// Part 2 (cost drivers, Chat 6): we change one input of the cost model (for example a discount that
+// Part 2 (cost drivers): we change one input of the cost model (for example a discount that
 //   only one provider gives, or the HANA memory size) and look for the value where the winner changes.
 // Uses Mcda.weightedSum from mcda.js. The cost drivers are recalculated by app.js, which passes in a
 // small function "evaluate(value)" that returns the ranking for one value of the driver.
 
 var Sens = {};
 
-// Chat 2b: with the real criteria data many scores are equal (for example all providers score 9 on C2.1).
+// With the real criteria data many scores are equal (for example all providers score 9 on C2.1).
 // If one such criterion gets 100% of the weight, two or three providers have exactly the same total.
 // That is a tie, not a new winner, so a tie is never reported as a switch-point.
 Sens.TIE = "tie";

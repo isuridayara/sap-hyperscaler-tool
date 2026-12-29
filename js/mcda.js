@@ -1,4 +1,4 @@
-// mcda.js - turning scores and weights into a ranking (Chat 5 version).
+// mcda.js - turning scores and weights into a ranking.
 // 1. AHP: weights from pairwise comparisons (Saaty 1-9 scale), principal eigenvector,
 //    consistency ratio CR (must be below 0.1). Used in two levels: 4 groups, then the
 //    sub-criteria inside each group (decision by Dayara, 2026-11-20).

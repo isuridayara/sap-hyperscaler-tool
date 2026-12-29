@@ -1,6 +1,6 @@
 # Scope assumption: what the tool compares and what it leaves out
 
-Status: Chat 3, 2026-11-13. Text for Chapter 2 (scope and delimitation). A short version is shown on the
+Status: 2026-11-13. Text for Chapter 2 (scope and delimitation). A short version is shown on the
 page in the section "What this tool compares" (index.html).
 
 ## 1. Two ways to run SAP S/4HANA on a hyperscaler

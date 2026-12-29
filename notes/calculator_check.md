@@ -1,6 +1,6 @@
 # Calculator check: our cost engine compared with AWS
 
-Status: Chat 4, 2026-11-20. Part A (price list) and Part B (AWS Pricing Calculator) done.
+Status: 2026-11-20. Part A (price list) and Part B (AWS Pricing Calculator) done.
 Purpose: check that the cost engine (js/cost.js) gives the same result as the vendor's own tools when the same
 workload is entered. Provider checked: AWS (one provider only, as planned).
 

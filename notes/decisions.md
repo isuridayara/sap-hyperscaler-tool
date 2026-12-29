@@ -1,8 +1,8 @@
 # Decisions log
 
-Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newest chat at the bottom.
+Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newest at the bottom.
 
-## Price snapshot (Chat 3, 2026-11-04 to 2026-11-12)
+## Price snapshot (2026-11-04 to 2026-11-12)
 
 - File: data/prices.csv, 27 rows (9 per provider: compute C1-C4, storage, backup, network, support, one-off).
 - Capture dates: AWS 2026-11-04 (ECB rate 1.1179 USD per EUR, published 2026-11-03);
@@ -20,7 +20,7 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
   deducted; snapshots modelled as one full copy although they are incremental; first-tier support overstates support
   above 10,000 USD per month.
 
-## Real data and reference profile (Chat 4, 2026-11-18 to 2026-11-20)
+## Real data and reference profile (2026-11-18 to 2026-11-20)
 
 - Decision (Dayara, 2026-11-18): the red DEMO notice is shown only on the tabs that still use demo files
   (Criteria matrix, Weighted result, Sensitivity: data/normalisation_demo.csv, data/criteria_demo.csv). The top
@@ -35,7 +35,7 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
   profile, Year 1 base, one month: compute, storage and network identical; snapshots +16.20 USD in the calculator
   (full first copy plus half-month change); total without support +0.23%.
 
-## Weights and ranking (Chat 5, 2026-11-20)
+## Weights and ranking (2026-11-20)
 
 - Decision (Dayara, 2026-11-20): AHP in two levels: four groups (C1 Cost and capacity, C2 Availability and DR,
   C3 Residency and compliance, C4 SAP tooling), then the sub-criteria inside each group.
@@ -50,9 +50,9 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
 - TOPSIS is the cross-check. If its order differs from the AHP weighted sum, the page writes "FINDING".
 - tests.html added: 47 automatic checks of AHP, weighted sum, TOPSIS and both presets.
 
-## Chat 6 (2026-11-23 to 2026-11-26): validation and switch-points
+## Validation and switch-points (2026-11-23 to 2026-11-26)
 
-- Vector 1: the calculator check was repeated for Microsoft Azure (AWS was done in Chat 4). Entered in
+- Vector 1: the calculator check was repeated for Microsoft Azure (AWS was done earlier). Entered in
   the public Azure Pricing Calculator on 2026-11-26 at Dayara's request; screenshots kept in the project files.
   Result: -0.13% (free 100 GB egress is the only difference). Details: notes/validation.md, section 1.
 - Vector 2: three documented cases (VHV/AWS, Arvato/Azure, Deutsche Börse/Google Cloud). No source gives the
@@ -63,7 +63,7 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
   total without compute and gave a wrong ranking.
 - Vector 3: practitioner walkthrough with 8 questions was planned. Decision (Dayara, 2026-12-10): dropped, no
   sessions; named as a limitation and future work in notes/validation.md, section 3. practitioner_form.md is kept as
-  the protocol for that future work (thesis Appendix F; decision Dayara, 2026-12-10); it was not used.
+  the protocol for that future work (thesis Annex 6; decision Dayara, 2026-12-10); it was not used.
 - Sensitivity: tab 4 shows switch-points for all seven weights and for the main cost drivers. Cost drivers
   include a discount given by ONE provider only, because the cost score compares providers with each other and an
   equal discount for all hardly changes the order. Ranges tested: discounts 0-60%, memory 256-4,096 GB,
@@ -71,7 +71,7 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
 - tests.html: 10 new checks for js/sensitivity.js (57 in total).
 - All switch-points and case results are provisional while six criteria use DEMO scores.
 
-## Chat 2 completed (2026-11-26): real criteria data
+## Real criteria data completed (2026-11-26)
 
 - Files: data/normalisation.csv (what each criterion measures, scoring rule, checklist items, where to look) and
   data/criteria.csv (one row per provider and criterion C1.2-C4.1: raw value, score, source_url, date_captured,
@@ -100,7 +100,7 @@ Decisions and rules for the S/4HANA hyperscaler decision-support prototype. Newe
   The calculator checks (AWS, Azure, Google Cloud) were done at the 1,024 GiB step and stay valid as a check of
   the engine's arithmetic and prices; they were not repeated for 2,048 GiB.
 
-## Cleanup before the writing chats (2026-12-10)
+## Cleanup before writing the thesis chapters (2026-12-10)
 
 - data/normalisation.csv: the notes "Rule proposed 2026-11-26" were removed from C1.2, C2.1 and
   C3.1. Dayara agreed these scoring rules on 2026-11-26.

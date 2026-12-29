@@ -1,4 +1,4 @@
-# Validation cases: extraction sheet (Chat 6, Vector 2)
+# Validation cases: extraction sheet (Vector 2)
 
 Status: 2026-11-26, sources checked line by line on 2026-11-26. These pages were found and read; everything below is what the pages say (short quotes) or
 "not stated". **Check done 2026-11-26:** every source page was re-opened and compared each line with the page text.

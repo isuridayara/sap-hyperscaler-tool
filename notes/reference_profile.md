@@ -1,6 +1,6 @@
 # Reference company profile
 
-Status: Chat 4, confirmed by Dayara on 2026-11-19. P2 changed to the 2x rule by Dayara on 2026-11-26 (Chat 2). All values are assumptions.
+Status: confirmed by Dayara on 2026-11-19. P2 changed to the 2x rule by Dayara on 2026-11-26. All values are assumptions.
 Purpose: one fixed, hypothetical company that the cost engine (js/cost.js) is run on, so that the cost range
 in the thesis can be reproduced by anyone who opens the page and types in the same values.
 The profile is a modelling assumption, not data from a real company.

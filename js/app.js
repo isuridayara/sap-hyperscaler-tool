@@ -1,9 +1,9 @@
 // app.js - connects the page to the engines.
 // It loads the CSV files, reads the form, runs cost.js, mcda.js and sensitivity.js,
-// and fills the four tabs. Chat 5: AHP weights from data/pairwise.csv, both rankings in tab 3.
-// Chat 6: tab 4 shows switch-point tables for all weights and the main cost drivers.
+// and fills the four tabs. AHP weights from data/pairwise.csv, both rankings in tab 3.
+// Tab 4 shows switch-point tables for all weights and the main cost drivers.
 // It also switches tabs and shows the DEMO DATA notices.
-// Chat 2b: the real criteria files (data/normalisation.csv, data/criteria.csv) are used;
+// The real criteria files (data/normalisation.csv, data/criteria.csv) are used;
 // if one cannot be loaded, the page falls back to its demo twin and shows the DEMO notice for it.
 
 var App = {};
@@ -201,7 +201,7 @@ App.presetWeights = function (preset, ids) {
 // ---------- calculation ----------
 
 // Scores per provider and criterion (1-9). The cost criterion is calculated from the base-case totals,
-// the other criteria come from the criteria file. Chat 6: moved into its own function so that the
+// the other criteria come from the criteria file. Moved into its own function so that the
 // Sensitivity tab can recalculate the scores when a cost driver changes.
 App.buildScores = function (providers, criteria, baseTotals) {
   var costScore = Mcda.costScores(baseTotals);
@@ -227,7 +227,7 @@ App.buildScores = function (providers, criteria, baseTotals) {
 
 // The total used for the cost score. If compute has no price (for example no certified machine is big enough),
 // the total would leave out about 97% of the bill and could not be compared with the other providers,
-// so the cost score becomes NA instead (Chat 6: found with the Arvato case, 6 TB memory).
+// so the cost score becomes NA instead (found with the Arvato case, 6 TB memory).
 App.comparableTotal = function (period) {
   return period.missing.indexOf("compute") >= 0 ? null : period.total;
 };
@@ -566,7 +566,7 @@ App.weightsHtml = function (L, ids, name) {
 
 // ---------- tab 4: Sensitivity ----------
 
-// The cost drivers that tab 4 changes one at a time (Chat 6). For each driver: a label, the value now,
+// The cost drivers that tab 4 changes one at a time. For each driver: a label, the value now,
 // the values that are tried, whether values in between make sense (continuous), how a value is shown,
 // and evaluate(value) = the ranking when only this driver has that value (everything else as in the form).
 App.costDrivers = function (L) {

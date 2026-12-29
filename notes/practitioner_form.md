@@ -1,7 +1,7 @@
 # Practitioner walkthrough: answer form
 
 Status (decision Dayara, 2026-12-10): not used in this thesis. Kept as the protocol for future practitioner
-evaluation (thesis Appendix F); see notes/validation.md, section 3.
+evaluation (thesis Annex 6); see notes/validation.md, section 3.
 
 Prototype: S/4HANA on AWS, Microsoft Azure or Google Cloud (https://isuridayara.github.io/sap-hyperscaler-tool/)
 Use one copy of this form per practitioner. Write answers and objections **verbatim** (word for word) where

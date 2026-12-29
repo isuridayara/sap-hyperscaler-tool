@@ -1,19 +1,19 @@
-# Validation of the prototype (Chat 6)
+# Validation of the prototype
 
-Status: Chat 6, 2026-11-23 to 2026-11-26. Vectors 1 and 2 and the switch-point tables are filled in; Vector 3 was dropped on 2026-12-10 (section 3).
+Status: 2026-11-23 to 2026-11-26. Vectors 1 and 2 and the switch-point tables are filled in; Vector 3 was dropped on 2026-12-10 (section 3).
 Purpose: test the tool along three validation vectors: (1) correctness of the cost engine against a vendor
 calculator, (2) documented migration cases, (3) a practitioner walkthrough (dropped 2026-12-10, see section 3). Section 4 adds the sensitivity
 sweep and its switch-points.
-Update Chat 2 (2026-11-26): all seven criteria now use real data (data/criteria.csv, data/normalisation.csv).
-The case results (section 2) and switch-points (section 4) were re-run with the real scores; the demo results of
-Chat 6 are replaced. Second update (2026-11-26): the reference profile memory is now 1,200 GB (2 x data, SAP
+Update (2026-11-26): all seven criteria now use real data (data/criteria.csv, data/normalisation.csv).
+The case results (section 2) and switch-points (section 4) were re-run with the real scores; the earlier demo results
+are replaced. Second update (2026-11-26): the reference profile memory is now 1,200 GB (2 x data, SAP
 sizing rule) instead of 900 GB; sections 2 and 4 were re-run with it. The calculator checks in section 1 were done
 at the old 1,024 GiB step; they check the engine's prices and arithmetic and were not repeated.
 
 ## 1. Vector 1: cost engine compared with a vendor calculator
 
-The AWS check was done in Chat 4 (notes/calculator_check.md: +0.23% without support, only the snapshot model
-differed). In Chat 6 the same check was repeated for a second provider, Microsoft Azure.
+The AWS check was done first (notes/calculator_check.md: +0.23% without support, only the snapshot model
+differed). Then the same check was repeated for a second provider, Microsoft Azure.
 
 ### 1.1 Workload entered (reference profile, Year 1, base case, one month)
 
@@ -29,7 +29,7 @@ on 2026-11-26, at Dayara's request, currency USD, not logged in (Microsoft Custo
 | Support | Standard | AZ-M1 |
 
 Not entered: migration services (AZ-O1 is NA), SAP and operating-system licences.
-Evidence: five screenshots taken on 2026-11-26, kept in the project files under chat6/evidence/
+Evidence: five screenshots taken on 2026-11-26, kept by the author
 (azure-calc_0_summary, _1_virtual-machine, _2_disk-premium-ssd-v2, _3_snapshot, _4_bandwidth-support-total).
 
 ### 1.2 Calculator compared with the engine (USD per month)
@@ -66,7 +66,7 @@ EUR values use the ECB rate of data/prices.csv for Azure (1.1193 USD per EUR, 20
 
 | Provider | Date | Calculator (USD/month) | Engine (USD/month) | Difference | Only cause |
 |---|---|---|---|---|---|
-| AWS (Chat 4, without support) | 2026-11-20 | 6,966.73 | 6,950.53 | +0.23% | snapshot change rate |
+| AWS (without support) | 2026-11-20 | 6,966.73 | 6,950.53 | +0.23% | snapshot change rate |
 | Microsoft Azure (with support) | 2026-11-26 | 6,822.40 | 6,831.10 | -0.13% | free 100 GB egress |
 | Google Cloud (with support) | 2026-11-26 | 5,931.48 | 5,931.48 | 0.00% | none (see 1.6) |
 
@@ -75,12 +75,12 @@ the monthly cost, matches to the cent for all three. The remaining differences c
 are documented in the price rows (free egress allowance not deducted; one full snapshot copy). Neither changes the
 cost order of the providers.
 
-### 1.6 Google Cloud check (Chat 2, 2026-11-26)
+### 1.6 Google Cloud check (2026-11-26)
 
 Entered in the public Google Cloud Pricing Calculator (https://cloud.google.com/products/calculator)
 on 2026-11-26, at Dayara's request, currency USD, not signed in (list prices). Shareable estimate:
 https://cloud.google.com/products/calculator/estimate-preview/CiQ0ZTkwZDRjNi1jYWUyLTQwZWUtOTNkNy05ZmEyMTkyMjFhZTcQAQ%3D%3D
-Evidence: five screenshots in the project files under chat2b/evidence/ (gcp-calc_1_compute, _2_hyperdisk,
+Evidence: five screenshots kept by the author (gcp-calc_1_compute, _2_hyperdisk,
 _3_snapshot, _4_network, _5_support).
 
 | Calculator card | Settings entered | Price row | Calculator (USD/month) | Engine (USD/month) | Difference |
@@ -122,7 +122,7 @@ cannot see.
 None of the sources states the HANA memory size, data volume or network traffic. Each case was therefore run with
 the reference profile (notes/reference_profile.md: 600 GB data, 1,200 GB memory, 10% growth, 500 GB/month, 5 years,
 EU Frankfurt, list price) and only the values given by the source were changed. The weight preset was chosen from
-the reasons the source gives. Re-run on 2026-11-26 with the Chat 2 page and the real criteria scores.
+the reasons the source gives. Re-run on 2026-11-26 with the updated page and the real criteria scores.
 
 | Case | Values changed from the reference profile | Preset |
 |---|---|---|
@@ -150,7 +150,7 @@ Table 2.2: tool recommendation compared with the documented choice (source: page
    discount would have to be (21.9%) to change the recommendation.
 3. **A defect was found and fixed.** Before the fix, the Arvato run (6 TB) still produced a ranking, because the
    cost score was calculated from totals that left out compute (no machine large enough). Those totals were
-   not comparable. Since Chat 6, a provider without a compute price gets cost score NA (App.comparableTotal in
+   not comparable. Since then, a provider without a compute price gets cost score NA (App.comparableTotal in
    js/app.js), and the page shows "no recommendation" instead of a wrong one. Still NA with real data, because
    data/prices.csv stops at 4 TiB although all three providers have certified machines up to about 30-32 TiB (C1.2).
 4. **Real data changed one case result.** With demo scores, case C (compliance preset) was a mismatch; with real
@@ -162,7 +162,7 @@ Table 2.2: tool recommendation compared with the documented choice (source: page
 
 ## 3. Vector 3: practitioner walkthrough (dropped 2026-12-10)
 
-Planned in Chat 6: 2-3 SAP or cloud practitioners click through the page and answer eight questions.
+Planned: 2-3 SAP or cloud practitioners click through the page and answer eight questions.
 Decision (Dayara, 2026-12-10): this vector is dropped and no sessions are run. The validation therefore rests on
 Vector 1 (vendor calculators), Vector 2 (documented cases) and the sensitivity analysis in section 4.
 
@@ -170,7 +170,7 @@ Consequence for the thesis (limitation and future work): the tool was not evalua
 usability, the realism of the two weight presets, and the size of real negotiated discounts or migration funding
 compared with the switch-points (section 4.2) are not confirmed by experts. An expert walkthrough with SAP Basis or
 cloud architects is named as future work; the protocol for it (eight questions, five tasks) is kept in
-notes/practitioner_form.md (thesis Appendix F) but was not used.
+notes/practitioner_form.md (thesis Annex 6) but was not used.
 
 ## 4. Sensitivity sweep and switch-points
 
@@ -180,7 +180,7 @@ is changed at a time; everything else stays as in the form. Weights: the weight 
 100% in steps of 1%, the other weights keep their proportions, and the exact switch-point is found by halving the
 interval 30 times. Cost drivers: one input of the cost model is changed, costs and the cost score C1.1 are
 recalculated, the weights stay the same. Checked in tests.html (group "Sensitivity", 10 checks, hand example:
-switch-point at weight 0.4). Chat 2: a tie at the top (for example when a criterion on which all providers score 9 gets
+switch-point at weight 0.4). A tie at the top (for example when a criterion on which all providers score 9 gets
 100% of the weight) is not counted as a switch-point (Sens.TIE, 2 more checks).
 All values: reference profile, re-run on 2026-11-26 with the real criteria scores.
 
@@ -227,8 +227,8 @@ Table 4.2: cost-driver switch-points (source: page, tab 4, reference profile, re
    discount of about 12.4% or an AWS-only discount of 21.9% changes the cost-sensitive recommendation. This links
    the model to the commercial factors found in Vector 2 (negotiated deals, migration funding).
 3. **Machine size is a real driver.** Below about 768 GB of HANA memory, Azure is recommended instead of
-   Google Cloud in both presets, because Google Cloud's certified 512 GiB machine is relatively expensive
-   (see Chat 4). This supports H1: no provider is best for every profile.
+   Google Cloud in both presets, because Google Cloud's certified 512 GiB machine is relatively expensive.
+   This supports H1: no provider is best for every profile.
 4. **The compliance preset is no longer different from the cost preset.** With demo data it recommended Azure and
    was robust; with real data it recommends Google Cloud and reacts to the same cost drivers, except an AWS-only
    discount (AWS also has fewer EU regions).
